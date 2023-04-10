@@ -1,0 +1,13 @@
+Maze generation is carried out in the folder \Code\Map\
+
+The following classes generate different maze types:
+
+* IslandGenerator.cs
+* MapGenerator.cs
+* CorridorCaveGenerator.cs
+
+Which all inherit from the class CustomGenerator.cs
+
+All three use the overriden method Build() to generate a map which outputs the class Level.cs that encapsulates the level data.
+
+The folder \Code\Environment\ contains the classes which represent dungeon structures (e.g. floors, doors etc) and are used by the above generators.
