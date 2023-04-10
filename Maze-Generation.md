@@ -15,3 +15,36 @@ The folder \Code\Environment\ contains the classes which represent dungeon struc
 ## Waypoints
 
 As an aid to monster intelligence when a map is generated waypoints are also generated. A waypoint (WP) is a coordinate in the centre of a room that contains a list of other WPs in rooms that are directly connected via corridors. In that way an interconnected list of WPs is generated and is used by the monster AI system as means of navigating between rooms.
+
+The following map
+
+	#####	##### 
+	# 0 #---# 1 #
+	#####	#####
+	  |
+	#####
+	# 2 #
+	#####
+
+Would have a waypoints list of
+
+```
+0 : 1,2
+1 : 0
+2 : 0
+```
+which can be represented as 
+
+```
+digraph g
+{
+	0 -> 1
+	0 -> 2
+	1 -> 0
+	2 -> 0
+}
+```
+
+
+
+using GraphViz notification.
